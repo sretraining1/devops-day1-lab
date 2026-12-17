@@ -4,5 +4,5 @@ const fs = require('node:fs');
 
 test('home page contains release demo heading', () => {
   const html = fs.readFileSync('src/index.html', 'utf8');
-  assert.match(html, /Release demo/);
+  assert.match(html, /Not here/);
 });
