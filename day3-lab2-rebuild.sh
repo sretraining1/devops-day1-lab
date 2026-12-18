@@ -12,8 +12,8 @@ command -v az >/dev/null || {
   exit 1
 }
 
-if [[ ! -f infra/storage.bicep ]]; then
-  echo "ERROR: infra/storage.bicep not found."
+if [[ ! -f infra/storage-baseline.bicep ]]; then
+  echo "ERROR: infra/storage-baseline.bicep not found."
   echo "Run this script from devops-day1-lab."
   exit 1
 fi
@@ -134,7 +134,7 @@ echo
 echo "Validating Bicep template..."
 
 az bicep build \
-  --file infra/storage.bicep \
+  --file infra/storage-baseline.bicep \
   --stdout >/dev/null
 
 echo "Bicep validation successful."
@@ -164,7 +164,7 @@ echo "======================================"
 
 az deployment group what-if \
   --resource-group "$RG" \
-  --template-file infra/storage.bicep \
+  --template-file infra/storage-baseline.bicep \
   --parameters storageAccountName="$STORAGE"
 
 echo
@@ -184,7 +184,7 @@ echo "Deploying Azure Storage account..."
 
 az deployment group create \
   --resource-group "$RG" \
-  --template-file infra/storage.bicep \
+  --template-file infra/storage-baseline.bicep \
   --parameters storageAccountName="$STORAGE" \
   --query "{Status:properties.provisioningState}" \
   --output table

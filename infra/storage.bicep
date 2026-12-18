@@ -20,7 +20,7 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
     minimumTlsVersion: 'TLS1_2'
     allowBlobPublicAccess: false
   }
-  tags: { purpose: 'day3-training' }
+  tags: { purpose: 'day3-reviewed' }
 }
 
 output storageId string = storage.id
