@@ -1,0 +1,55 @@
+name: Simulated release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-website
+          path: dist/
+
+  dev:
+    needs: package
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-website
+          path: dev-release
+      - run: test -f dev-release/index.html
+
+  test:
+    needs: dev
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-website
+          path: test-release
+      - run: test -f test-release/index.html
+
+  production:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-website
+          path: prod-release
+      - run: test -f prod-release/index.html
+
