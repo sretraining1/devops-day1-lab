@@ -1,0 +1,13 @@
+name: Manual configuration check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show non-sensitive setting
+        env:
+          LABEL: ${{ vars.RELEASE_LABEL }}
+        run: echo "Release label is $LABEL"
